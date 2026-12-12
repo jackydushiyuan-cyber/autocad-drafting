@@ -1,0 +1,3 @@
+interface:
+  display_name: "AutoCAD 绘图与查图"
+  short_description: "按新建、修改、查图和输出要求选用天正建筑、天正结构或普通 CAD 工具"
