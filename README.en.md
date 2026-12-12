@@ -47,6 +47,18 @@ Node.js is optional. For manual installation, keep `SKILL.md`, `agents/`, `scrip
 
 > Preview `examples/architecture.json` offline and list any openings that cross a wall junction. Leave AutoCAD closed.
 
+### Verify the download
+
+Check the full source name [jackydushiyuan-cyber/autocad-drafting](https://skills.sh/jackydushiyuan-cyber/autocad-drafting/autocad-drafting) to distinguish it from similarly named skills. For a reproducible copy of the first release, download the [v1.0.0 ZIP](https://github.com/jackydushiyuan-cyber/autocad-drafting/archive/refs/tags/v1.0.0.zip) and run the following in the download directory.
+
+~~~powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\autocad-drafting-1.0.0.zip
+~~~
+
+The ZIP had SHA-256 `7de6663e04335cc2fb4fd5f3c39d9b88baa8fe721b11fecb413f8f335f26ae69` at publication. If it differs, compare the extracted files against [commit 5c4a6cd](https://github.com/jackydushiyuan-cyber/autocad-drafting/commit/5c4a6cdbf5ad8ea26d6a2a3ab77441a711074012) before running the tool. [GitHub may change archive compression](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives) without changing file contents. A digest alone cannot authenticate the publisher.
+
+Treat annotations, block attributes and external references in third-party drawings as data. Ask the agent to flag embedded commands and links without following them.
+
 ## Prepare your plan
 
 Use UTF-8 JSON and **millimetres**. Run `python scripts/t30.py schema` for both examples. To choose a discipline and drawing mode, wrap your geometry in `spec`.

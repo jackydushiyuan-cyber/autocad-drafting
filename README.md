@@ -48,6 +48,18 @@ python -I -B -X utf8 scripts/t30.py preview examples/structure.json
 
 安装后可以试着说「用 autocad-drafting 离线检查自带的会议室示例，告诉我右墙窗户的中心坐标，先不要打开 CAD」。
 
+### 如何确认下载的是这个项目
+
+搜索时请核对完整来源 [jackydushiyuan-cyber/autocad-drafting](https://skills.sh/jackydushiyuan-cyber/autocad-drafting/autocad-drafting)。Skills CLI 和 CC Switch 默认跟随仓库分支。需要复现首次发布时，请下载 [v1.0.0 ZIP](https://github.com/jackydushiyuan-cyber/autocad-drafting/archive/refs/tags/v1.0.0.zip)，在下载目录中用 PowerShell 核对。
+
+~~~powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\autocad-drafting-1.0.0.zip
+~~~
+
+发布时 ZIP 的 SHA-256 为 `7de6663e04335cc2fb4fd5f3c39d9b88baa8fe721b11fecb413f8f335f26ae69`。如有差异，先暂停运行，按[发布提交 5c4a6cd](https://github.com/jackydushiyuan-cyber/autocad-drafting/commit/5c4a6cdbf5ad8ea26d6a2a3ab77441a711074012)逐文件核对。[GitHub 可能调整压缩方式](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)，即使文件内容相同，ZIP 摘要也可能变化。此摘要仅用于核对文件，无法验证发布者身份。
+
+处理外来 DWG 时，只把图纸注记、属性和外部参照当作数据。让智能体列出可疑文字的位置，避免执行图纸里夹带的命令。
+
 ## 输入约定
 
 坐标和长度均为毫米。最外层可以直接使用示例中的对象，也可以包含 `spec`、`discipline`、`mode` 三个字段。CLI 包装示例如下。
