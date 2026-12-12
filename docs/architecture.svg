@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title description">
+  <title id="title">Architecture · 6000 × 4500 mm</title>
+  <desc id="description">Meeting room with four 200 mm walls, one door and two windows. Dimensions follow wall centrelines. Diagram based on a development DWG, dimensions in millimetres.</desc>
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" fill="none" stroke="#7795aa" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <path fill="#101e2c" d="M0 0H1200V720H0Z"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#eff6fc">
+    <text x="38" y="47" font-size="22" font-weight="bold" letter-spacing="2">A / 01  ·  MEETING ROOM</text>
+    <text x="1160" y="46" text-anchor="end" font-size="17" fill="#abc1d2" letter-spacing="2">DWG  /  T30     ·     mm</text>
+    <path d="M38 70H1162" stroke="#405469"/>
+    <g fill="url(#hatch)" stroke="#e2f1fc" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M210 600H90V130H310V150H110V580H210Z"/>
+      <path d="M490 130H710V305H690V150H490Z"/>
+      <path d="M690 455H710V600H310V580H690Z"/>
+    </g>
+    <g stroke="#59e4d8" fill="none" stroke-width="2.2">
+      <path d="M310 130H490V150H310ZM310 137H490M310 143H490M400 130V150M690 305H710V455H690ZM697 305V455M703 305V455M690 380H710"/>
+      <path d="M210 590A100 100 0 0 1 310 490M310 490V590" stroke-width="2.8"/>
+    </g>
+    <path d="M210 590H310" fill="none" stroke="#607d94" stroke-dasharray="6 6"/>
+    <g stroke="#cbab73" stroke-width="1.2" fill="none">
+      <path d="M100 128V98M310 128V98M490 128V98M700 128V98M92 108H708M100 602V691M210 602V650M310 602V650M700 602V691M92 640H708M92 681H708M87 140H54M87 590H54M64 132V598M713 140H746M713 305H746M713 455H746M713 590H746M736 132V598"/>
+      <path stroke="#f6c979" stroke-width="3" d="M95 113l10 -10M305 113l10 -10M485 113l10 -10M695 113l10 -10M95 645l10 -10M205 645l10 -10M305 645l10 -10M695 645l10 -10M95 686l10 -10M695 686l10 -10M59 145l10 -10M59 595l10 -10M731 145l10 -10M731 310l10 -10M731 460l10 -10M731 595l10 -10"/>
+    </g>
+    <g fill="#ffda93" font-size="20" text-anchor="middle">
+      <text x="205" y="101">2100</text><text x="400" y="101">1800</text><text x="595" y="101">2100</text>
+      <text x="155" y="633">1100</text><text x="260" y="633">1000</text><text x="505" y="633">3900</text>
+      <text x="400" y="674">6000</text><text transform="translate(55 365) rotate(-90)">4500</text>
+      <text transform="translate(759 222.5) rotate(-90)">1650</text>
+      <text transform="translate(759 380) rotate(-90)">1500</text>
+      <text transform="translate(759 522.5) rotate(-90)">1350</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="400" y="358" font-size="26" font-weight="bold">Meeting room</text>
+      <text x="400" y="392" font-size="21" fill="#abc1d2">6000 × 4500 mm</text>
+      <g fill="#59e4d8" font-weight="bold" font-size="18">
+        <text x="400" y="180">W1</text><text x="656" y="387">W2</text><text x="260" y="559">D1</text>
+      </g>
+    </g>
+    <path stroke="#405469" d="M811 110V681M850 269H1162M850 530H1162"/>
+    <g font-size="22">
+      <g fill="#aac2d5" font-size="16" letter-spacing="2">
+        <text x="850" y="144">WALLS</text><text x="850" y="318">OPENINGS  /  W × H</text><text x="850" y="578">DWG OBJECTS</text>
+      </g>
+      <text x="850" y="191">200 thick × 3300 high</text>
+      <text x="850" y="226" fill="#abc1d2" font-size="19">Measured on centrelines</text>
+      <g fill="#59e4d8" font-weight="bold">
+        <text x="850" y="365">D1</text><text x="850" y="408">W1</text><text x="850" y="476">W2</text>
+      </g>
+      <text x="912" y="365">1000 × 2200</text><text x="912" y="408">1800 × 1500</text><text x="912" y="476">1500 × 1400</text>
+      <g fill="#abc1d2" font-size="18"><text x="912" y="435">Sill 900</text><text x="912" y="503">Sill 1000</text></g>
+      <text x="850" y="623">4   TDbWall</text><text x="850" y="659">3   TDbOpening</text>
+    </g>
+  </g>
+</svg>

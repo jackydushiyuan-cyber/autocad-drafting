@@ -1,33 +1,52 @@
 # AutoCAD Drafting
 
-面向 Codex 等智能体的 AutoCAD 绘图技能。用同一份毫米制 JSON 检查几何、选择天正专业，在已启动的 AutoCAD 2024 中新建独立 DWG，保存后重开核对。
+**简体中文** · [English](README.en.md) · [下载 v1.0.0](https://github.com/jackydushiyuan-cyber/autocad-drafting/releases/tag/v1.0.0) · [MIT](LICENSE)
 
-**Python 3.11+ · MIT · 离线检查无需安装 CAD**
+把墙、门窗、梁柱的尺寸写进一份 JSON，先离线检查几何关系，再用天正建筑或天正结构在 AutoCAD 2024 中新建 DWG。保存后，工具会重新打开图纸并核对构件。
 
-An agent skill and Python CLI for AutoCAD 2024 and Tianzheng T30 V1. Validate architectural and structural plans offline with the Python standard library. Creating a DWG requires Windows, a running, licensed CAD session and matching local templates. The preview never opens CAD.
+可以安装为智能体技能，也可以单独运行 Python 命令或接入 MCP。离线预检只需 **Python 3.11+**。实际出图还需要 Windows、已授权的 AutoCAD 2024、天正 T30 V1 和本地模板。查询、修改现有 DWG 需另配相应接口。
 
 ## 先试一次离线预检
 
+解压 [v1.0.0 源码包](https://github.com/jackydushiyuan-cyber/autocad-drafting/archive/refs/tags/v1.0.0.zip)，在含有 [SKILL.md](SKILL.md) 的目录打开终端。下面的命令不会启动 CAD 或创建图纸。
+
 ~~~sh
-git clone https://github.com/jackydushiyuan-cyber/autocad-drafting.git
-cd autocad-drafting
 python -I -B -X utf8 scripts/t30.py preview examples/architecture.json
 python -I -B -X utf8 scripts/t30.py preview examples/structure.json
 ~~~
 
-[建筑示例](examples/architecture.json) 是一间 6000 × 4500 mm 的会议室，含 4 面墙、1 扇门和 2 扇窗。右墙的起点为 (6000, 0)，窗中心从起点沿墙量 2100 mm，预检给出的中心应为 (6000, 2100)。
+成功时返回的 JSON 中有 `"ok": true`，`counts` 是构件数量，`plan` 是计算后的几何。输入错误时退出码非零，错误信息会提示字段位置。用 `python scripts/t30.py schema` 查看两份完整输入。
 
-[结构示例](examples/structure.json) 包含 4 根柱、4 根梁、1 块板和 1 个基础。第一跨柱轴距 6000 mm，两端柱沿 X 方向的截面尺寸分别为 500 和 600 mm，预检给出的梁边从 X=250 延伸至 X=5700。
+| 示例 | 可以自行核对的结果 |
+| --- | --- |
+| [会议室平面](examples/architecture.json) | 4 面墙、1 扇门、2 扇窗。右墙起点为 (6000, 0)，窗中心距起点 2100 mm，因此 `plan.openings[2].point` 应为 `[6000, 2100]`。 |
+| [梁柱平面](examples/structure.json) | 4 根柱、4 根梁、1 块板、1 个基础。第一跨柱轴距 6000 mm，两端柱沿 X 方向分别宽 500 和 600 mm，梁边应从 X = 250 延伸至 X = 5700。 |
 
-输入错误时命令返回非零退出码和带有字段位置的 JSON 错误。查看两份完整输入可运行 `python scripts/t30.py schema`。
+## 出图示例
+
+下图根据开发阶段两张 DWG 重开后读出的几何数据重绘。标注和配色为便于阅读做了调整。点击图片可放大，原始缩略图来自各自的 DWG 文件。离线预检只输出 JSON，实际图面取决于本机模板和预设。
+
+### 天正建筑 · 会议室
+
+![6000 × 4500 毫米会议室，南侧一扇门，另两面墙各有一扇窗，附分段尺寸](docs/architecture.svg)
+
+[查看 DWG 原始缩略图](docs/architecture-dwg.png) · 样图读回 4 面原生墙、3 个原生门窗对象和 11 道尺寸。使用了本地门窗样板。没有样板时，默认模式只画定位示意，墙体不会开洞。
+
+### 天正结构 · 单跨框架
+
+![原生柱和梁、板轮廓及独立基础。上侧 KL3 为普通 CAD 双线](docs/structure.svg)
+
+[查看 DWG 原始缩略图](docs/structure-dwg.png) · 样图读回 4 根原生柱和 3 根原生梁。橙色的 KL3 截面为 300 × 650 mm，用裁切到柱面的两条 CAD 线表达。板和基础是带标注的普通轮廓。需要全部梁均为原生构件时选 `strict`。
 
 ## 安装为技能
 
-- **Codex**　将整个仓库作为 `~/.codex/skills/autocad-drafting` 目录安装，确保 [SKILL.md](SKILL.md) 在该目录的第一层。重新打开会话即可使用。
-- **CC Switch**　将此仓库作为技能来源，或导入包含 SKILL.md 的本地目录，启用需要的客户端。已有同名本地技能时先比较版本，避免同时安装两份。
-- **独立使用**　直接运行上面的命令即可。CLI 不依赖智能体、GitHub 账号或网络服务。
+以下方式任选一种。已有同名技能时，请先检查它由哪个工具管理，以免重复安装。
 
-可以试着说 “检查这份房间平面，列出与墙角冲突的门窗，暂时不要打开 CAD”。已有 DWG 的查询和修改需要另外配置有相应能力的接口。本仓库只提供预检、专业状态和新建平面功能。
+- **Skills CLI**　已安装 Node.js 时，运行 `npx skills add jackydushiyuan-cyber/autocad-drafting`，按提示选择客户端和安装范围。
+- **CC Switch**　进入「技能 → ⋯ → 仓库管理 → 添加仓库」，填入 `jackydushiyuan-cyber/autocad-drafting`，分支填 `main`，子目录留空。在「仓库」中找到技能，安装并启用目标客户端。也可导入解压后的本地目录。
+- **Codex 手动安装**　将解压后的顶层目录重命名为 `autocad-drafting`，放进 `~/.codex/skills/`。确认 `SKILL.md`、`scripts/` 和 `examples/` 在同一层，随后开启新会话。
+
+安装后可以试着说「用 autocad-drafting 离线检查自带的会议室示例，告诉我右墙窗户的中心坐标，先不要打开 CAD」。
 
 ## 输入约定
 
